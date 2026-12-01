@@ -1,2 +1,19 @@
-config MAU_CUSTOM_DRIVED
-    bool "enable"
+menuconfig MAU_CUSTOM_DRIVED
+	bool "MAU sensor driver"
+	default n
+
+if MAU_CUSTOM_DRIVED
+
+config TRFX_MAU_COUNTER_MIN
+	int "Minimum counter value"
+	default 0
+	help
+	  Minimum allowed value for the MAU counter.
+
+config TRFX_MAU_COUNTER_MAX
+	int "Maximum counter value"
+	default 100
+	help
+	  Maximum allowed value for the MAU counter.
+
+endif
