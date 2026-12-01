@@ -27,13 +27,13 @@ int main(void)
 {
 	bool led_state = true;
 
-	if (!gpio_is_ready_dt(&led)) {
-		return 0;
-	}
+	// if (!gpio_is_ready_dt(&led)) {
+	// 	return 0;
+	// }
 
-	if (gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE) < 0) {
-		return 0;
-	}
+	// if (gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE) < 0) {
+	// 	return 0;
+	// }
 
 	if (!(device_is_ready(dev))) {
 		return 0;
@@ -42,14 +42,13 @@ int main(void)
 	while (1) {
 
 		// on
-		if (!led_state && sensor_sample_fetch(dev) == 0) {
-			gpio_pin_set_dt(&led, 1);
+		if (!led_state) {
+			sensor_sample_fetch(dev);
 		}
 
 		// off
-		if (led_state &&
-		    sensor_channel_get(dev, SENSOR_CHAN_GAUGE_STATE_OF_HEALTH, &sv) == 0) {
-			gpio_pin_set_dt(&led, 0);
+		if (led_state) {
+			sensor_channel_get(dev, SENSOR_CHAN_GAUGE_STATE_OF_HEALTH, &sv);
 		}
 		// if (gpio_pin_toggle_dt(&led) < 0) {
 		// 	return 0;
